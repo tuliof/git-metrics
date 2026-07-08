@@ -1,0 +1,14 @@
+groups:
+- name: vcs_review_rules
+  rules:
+  - record: vcs_review_silent_approval_ratio
+    expr: sum(vcs_review_silent_approvals_total) / clamp_min(sum(vcs_review_approvals_total), 1)
+  - record: vcs_review_prs_with_any_comment_ratio
+    expr: sum(vcs_review_prs_with_any_comment_total) / clamp_min(sum(vcs_review_prs_total), 1)
+  - record: vcs_review_prs_with_substantive_comment_ratio
+    expr: sum(vcs_review_prs_with_substantive_comment_total) / clamp_min(sum(vcs_review_prs_total), 1)
+  - record: vcs_review_large_pr_silent_approval_ratio
+    expr: sum(vcs_review_large_pr_silent_approvals_total{size_bucket=">300"}) /
+           clamp_min(sum(vcs_review_large_pr_approvals_total{size_bucket=">300"}), 1)
+  - record: vcs_review_inline_comment_density_per_1k_loc
+    expr: sum(vcs_review_inline_comment_density_per_1k_loc)

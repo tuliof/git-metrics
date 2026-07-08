@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 2m
+  scrape_timeout: 30s
+  evaluation_interval: 2m
+
+scrape_configs:
+  - job_name: pr_review_exporter
+    static_configs:
+      - targets:
+          - exporter:8080
+# Optional: Add rule_files and create a rules file (uncomment when you add rules).
+# rule_files:
+#   - /etc/prometheus/recording_rules.yml

@@ -1,0 +1,49 @@
+services:
+  exporter:
+    build: src/
+    container_name: pr-review-exporter
+    env_file: .env
+    ports:
+      - "8080:8080"
+    networks:
+      - prnet
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks:
+      - prnet
+    depends_on:
+      - exporter
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:10.4.5
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_PATHS_PROVISIONING=/etc/grafana/provisioning
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    networks:
+      - prnet
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+networks:
+  prnet:
+
+volumes:
+  prometheus_data:
+  grafana_data:
